@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/broadsheet-60b31897-75aa-44a4-ac86-89b44511fe9c/styles.css">
+  <script src="_ds/broadsheet-60b31897-75aa-44a4-ac86-89b44511fe9c/_ds_bundle.js"></script>
+  <script src="./image-slot.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { --font-heading: 'Manrope', sans-serif; --font-body: 'Manrope', sans-serif; --font-heading-weight: 800;
+      --color-accent: oklch(0.55 0.11 155); --color-accent-100: oklch(0.93 0.04 155); --color-accent-200: oklch(0.87 0.06 155); --color-accent-300: oklch(0.78 0.08 155); --color-accent-400: oklch(0.64 0.10 155); --color-accent-500: oklch(0.55 0.11 155); --color-accent-600: oklch(0.47 0.11 155); --color-accent-700: oklch(0.40 0.10 155); --color-accent-800: oklch(0.34 0.08 155); --color-accent-900: oklch(0.28 0.07 155); }
+    body { margin: 0; text-wrap: pretty; font-family: var(--font-body); }
+    .btn.btn-primary { color: #fff !important; }
+    .btn.btn-primary:hover { color: #fff !important; background: var(--color-accent-600) !important; box-shadow: 0 2px 10px color-mix(in srgb, var(--color-accent-700) 35%, transparent); }
+    .peek { position: relative; overflow: hidden; }
+    .peek image-slot { display: block; height: 100%; transition: transform 0.5s ease; }
+    .peek:hover image-slot { transform: scale(1.06); }
+    .peek-card { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--color-bg) 90%, transparent); backdrop-filter: blur(2px); transition: transform 0.5s ease; pointer-events: none; font-family: var(--font-heading); font-weight: 700; font-size: 15px; line-height: 1.5; color: var(--color-text); padding: 18px; text-align: center; }
+    .peek-left .peek-card { left: 0; top: 0; bottom: 0; width: 50%; transform: translateX(-101%); }
+    .peek-right .peek-card { right: 0; top: 0; bottom: 0; width: 50%; transform: translateX(101%); }
+    .peek-top .peek-card { left: 0; right: 0; top: 0; height: 50%; transform: translateY(-101%); }
+    .peek:hover .peek-card { transform: translate(0, 0); }
+    a { color: var(--color-accent-700); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--color-accent-600); }
+  </style>
+</helmet>
+<div style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: var(--color-bg); box-shadow: 0 1px 0 color-mix(in srgb, var(--color-text) 14%, transparent)">
+<div style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: var(--color-bg); box-shadow: 0 -1px 0 color-mix(in srgb, var(--color-text) 14%, transparent); display: flex; justify-content: flex-end; align-items: center; gap: 24px; font-size: 13px; letter-spacing: 0.04em; padding: 8px clamp(20px, 4vw, 48px)">
+  <a href="tel:+38659075317" style="text-decoration: none">+386 59 075 317</a>
+  <a href="mailto:info@algen.eu" style="text-decoration: none">info@algen.eu</a>
+  <a href="#" aria-label="Preklopi na slovenščino" style="text-decoration: none; letter-spacing: 0.08em">EN · SL</a>
+</div>
+<nav class="nav" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; box-sizing: border-box; padding-inline: clamp(20px, 4vw, 48px)">
+  <a href="index.html" style="display: flex; align-items: center; text-decoration: none"><img src="assets/logo-ts.png" alt="AlgEn — algal technology centre" style="height: 34px; width: auto; display: block"></a>
+  <a href="index.html" style="color: var(--color-accent-700)">Solutions</a>
+  <a href="technologies.html">Technologies</a>
+  <a href="#references">References</a>
+  <a href="#research">Research</a>
+  <a href="#events">Events</a>
+  <a class="btn btn-primary" href="#contact" style="text-decoration: none; color: #F3F2F2">Request a quote</a>
+</nav>
+</div>
+<div style="height: 72px"></div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 72px)" data-screen-label="Wastewater solution">
+  <section style="padding: 84px 0 0">
+    <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 28px"><a href="index.html" style="color: inherit; text-decoration: none">Solutions</a> — Water &amp; utilities</span>
+    <h1 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: clamp(42px, 6vw, 80px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 0 -0.035em">
+      <span style="display: block">Wastewater in.</span>
+      <span style="display: block">Value out.</span>
+    </h1>
+    <p style="font-size: 17px; line-height: 28px; max-width: 58ch; margin: 36px 0 0">We don't replace your bacterial treatment — we add algae to it. Aeration energy saved, an expensive-to-dispose waste turned into a sellable product, and a tertiary stage that catches what conventional treatment lets through: phosphates, heavy metals, pharmaceuticals.</p>
+    <div style="display: flex; gap: var(--space-3); margin-top: 28px; flex-wrap: wrap">
+      <a class="btn btn-primary" href="#contact" style="text-decoration: none">Request a feasibility check</a>
+      <a class="btn btn-ghost" href="#process" style="text-decoration: none">How it works</a>
+    </div>
+    <figure style="margin: 42px 0 0; overflow: visible">
+      <div class="peek peek-top" style="aspect-ratio: 1200 / 520"><image-slot id="ww-hero" src="assets/ww-drone.jpg" shape="rect" placeholder="Drop a wide photo — treatment ponds or the plant site" role="img" aria-label="Algal wastewater treatment site"></image-slot><div class="peek-card"><span>Water2REturn ponds, Sevilla</span></div></div>
+    </figure>
+  </section>
+  <section aria-label="Key numbers" style="padding: 28px 0 70px">
+    <hr style="height: 5px; border: 0; margin: 0; border-top: 2px solid var(--color-text); border-bottom: 1px solid var(--color-text)">
+    <p style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px 28px; margin: 0; padding: 14px 0; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent)">
+      <span>Measured on our installations</span>
+      <span>Algal treatment of liquid digestate</span>
+      <span>Depends on light &amp; temperature</span>
+    </p>
+    <hr style="height: 0; border: 0; border-top: 1px solid var(--color-text); margin: 0">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px 70px; padding: 14px 0 28px">
+      <p style="display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 15.5px; line-height: 28px"><span>COD removal</span><span style="flex: 1; min-width: 28px; align-self: flex-end; margin-bottom: 0.34em; border-bottom: 1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17px; color: var(--color-accent-700)">90–95%</span></p>
+      <p style="display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 15.5px; line-height: 28px"><span>Nitrogen removal</span><span style="flex: 1; min-width: 28px; align-self: flex-end; margin-bottom: 0.34em; border-bottom: 1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17px">80–90%</span></p>
+      <p style="display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 15.5px; line-height: 28px"><span>Phosphorus removal</span><span style="flex: 1; min-width: 28px; align-self: flex-end; margin-bottom: 0.34em; border-bottom: 1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17px">99%</span></p>
+      <p style="display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 15.5px; line-height: 28px"><span>Heavy metals removal</span><span style="flex: 1; min-width: 28px; align-self: flex-end; margin-bottom: 0.34em; border-bottom: 1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17px">90–95%</span></p>
+      <p style="display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 15.5px; line-height: 28px"><span>Throughput per hectare</span><span style="flex: 1; min-width: 28px; align-self: flex-end; margin-bottom: 0.34em; border-bottom: 1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17px">3–50 m³/day</span></p>
+      <p style="display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 15.5px; line-height: 28px"><span>Smell of digestate</span><span style="flex: 1; min-width: 28px; align-self: flex-end; margin-bottom: 0.34em; border-bottom: 1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17px">gone immediately</span></p>
+    </div>
+    <hr style="height: 0; border: 0; border-top: 1px solid var(--color-text); margin: 0">
+  </section>
+  <section style="padding: 56px 0 56px">
+    <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 14px">The problem</span>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 42px clamp(28px, 4vw, 64px)">
+      <div>
+        <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; letter-spacing: -0.01em; margin: 0">We flush energy down the drain</h2>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Wastewater carries 2–6 kWh/m³ of chemical energy in its organics — roughly 1,600 TWh a year worldwide. Instead of recovering it, classical treatment spends a further 0.5–2 kWh/m³ on aeration: 1–1.5% of all electricity consumed in the EU.</p>
+      </div>
+      <div>
+        <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; letter-spacing: -0.01em; margin: 0">Nitrogen is burned back to N₂</h2>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Nitrification–denitrification releases the nitrogen you paid to remove as gas. Making that nitrogen again via Haber-Bosch costs ~19 MWh per tonne — so every tonne not recycled stands for 1.9–16 t of fossil CO₂.</p>
+      </div>
+      <div>
+        <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; letter-spacing: -0.01em; margin: 0">Phosphorus doesn't come back</h2>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Phosphates released to the environment drive eutrophication — and phosphorus is a mined, non-renewable resource. In biomass it is a slow-release fertilizer; in the river it is a problem.</p>
+      </div>
+    </div>
+  </section>
+  <section style="padding: 56px 0 56px">
+    <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 14px">The principle</span>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 42px clamp(28px, 4vw, 64px); align-items: start">
+      <div>
+        <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 32px; line-height: 42px; letter-spacing: -0.015em; margin: 0">Not a replacement. An upgrade.</h2>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Your bacterial treatment stays. Algae join it: in an algal-bacterial community, bacteria degrade the organics and release CO₂ and nutrients; algae fix that CO₂ with sunlight and hand the oxygen straight back. Oxygen is produced in-situ — cutting the aeration bill — CO₂ is recycled in-situ instead of vented, and waste that costs money to dispose of leaves as sellable biomass. The wider and better matched the community, the better the removal of nutrients and micropollutants.</p>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">The processes are the same as nature's own response to wastewater — confined to the treatment facility, made efficient, and controlled. First published in 1955; commercial today at full scale in southern Spain, and running from California to Auckland.</p>
+        <div class="peek peek-left" style="aspect-ratio: 16 / 9; margin-top: 28px"><image-slot id="ww-photo-pond" src="assets/pond-ajdovscina.jpg" shape="rect" placeholder="Photo — treatment pond"></image-slot><div class="peek-card"><span>Algal-bacterial pond, Ajdovščina WWTP</span></div></div>
+      </div>
+      <figure style="margin: 0">
+        <svg viewBox="0 0 520 380" role="img" aria-label="Diagram of the algal-bacterial symbiosis: algae produce oxygen for bacteria, bacteria return CO2 and nutrients to algae; wastewater enters, treated water and biomass leave" style="width: 100%; height: auto; font-family: var(--font-body)">
+          <defs>
+            <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--color-text)"></path></marker>
+            <marker id="arrC" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--color-accent)"></path></marker>
+          </defs>
+          <text x="92" y="38" font-size="22" text-anchor="middle">☀</text>
+          <text x="118" y="38" font-size="13" fill="var(--color-text)">Sun</text>
+          <path d="M104 50 Q 120 78 142 104" fill="none" stroke="var(--color-text)" stroke-width="1.5" marker-end="url(#arr)"></path>
+          <circle cx="170" cy="150" r="56" fill="color-mix(in srgb, var(--color-accent) 12%, transparent)" stroke="var(--color-accent)" stroke-width="1.5"></circle>
+          <text x="170" y="146" font-size="15" font-weight="700" text-anchor="middle" fill="var(--color-accent-700)">Algae</text>
+          <text x="170" y="166" font-size="11.5" text-anchor="middle" fill="var(--color-text)">photosynthesis</text>
+          <circle cx="360" cy="150" r="56" fill="color-mix(in srgb, var(--color-text) 6%, transparent)" stroke="var(--color-text)" stroke-width="1.5"></circle>
+          <text x="360" y="146" font-size="15" font-weight="700" text-anchor="middle" fill="var(--color-text)">Bacteria</text>
+          <text x="360" y="166" font-size="11.5" text-anchor="middle" fill="var(--color-text)">degrade organics</text>
+          <path d="M222 122 Q 265 96 308 122" fill="none" stroke="var(--color-accent)" stroke-width="1.5" marker-end="url(#arrC)"></path>
+          <text x="265" y="96" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--color-accent-700)">O₂</text>
+          <path d="M308 178 Q 265 204 222 178" fill="none" stroke="var(--color-accent)" stroke-width="1.5" marker-end="url(#arrC)"></path>
+          <text x="265" y="222" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--color-accent-700)">CO₂ + N, P</text>
+          <path d="M360 210 L 360 262" fill="none" stroke="var(--color-text)" stroke-width="1.5" marker-end="url(#arr)"></path>
+          <text x="372" y="240" font-size="12" fill="var(--color-text)">organic matter (COD)</text>
+          <text x="360" y="284" font-size="13" font-weight="700" text-anchor="middle" fill="var(--color-text)">Wastewater in</text>
+          <path d="M170 210 L 170 262" fill="none" stroke="var(--color-text)" stroke-width="1.5" marker-end="url(#arr)"></path>
+          <text x="170" y="284" font-size="13" font-weight="700" text-anchor="middle" fill="var(--color-text)">Treated water +</text>
+          <text x="170" y="302" font-size="13" font-weight="700" text-anchor="middle" fill="var(--color-text)">algal-bacterial biomass</text>
+          <text x="170" y="326" font-size="11.5" text-anchor="middle" fill="color-mix(in srgb, var(--color-text) 70%, transparent)">→ AD (energy) · biofertilizer · biostimulant</text>
+        </svg>
+        <figcaption style="font-size: 13px; letter-spacing: 0.04em; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: 10px">The basic cycle: O₂ provided in-situ from sunlight, CO₂ recycled in-situ.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section style="padding: 56px 0 56px">
+    <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 14px">Optimized for your objective</span>
+    <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 32px; line-height: 42px; letter-spacing: -0.015em; margin: 0">More than one way to run it</h2>
+    <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; max-width: 58ch; color: color-mix(in srgb, var(--color-text) 78%, transparent)">The right configuration depends on your wastewater, the area available, the intended use of the biomass and the legislative requirements. The same system can be optimized for:</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px">
+      <span class="tag tag-accent">Best water quality</span>
+      <span class="tag tag-accent">Nutrient recovery</span>
+      <span class="tag tag-accent">Energy recovery</span>
+      <span class="tag tag-accent">CO₂ capture</span>
+      <span class="tag tag-accent">Biomass quality</span>
+      <span class="tag tag-accent">Biostimulative activity</span>
+      <span class="tag tag-accent">Heavy-metal removal</span>
+      <span class="tag tag-accent">New N &amp; P release limits</span>
+    </div>
+    <p style="font-size: 15.5px; line-height: 28px; margin: 24px 0 0; max-width: 58ch; color: color-mix(in srgb, var(--color-text) 78%, transparent)">For climates with real winters we build <strong>hybrid installations</strong>: algal-bacterial treatment under favourable conditions, augmented by classic aerobic treatment when light runs short — the approach we are demonstrating at three sites in Greece, Finland and Slovenia within the NAMOR project.</p>
+  </section>
+  <section style="padding: 56px 0 56px">
+    <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 14px">Where algae slot into your plant</span>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 42px clamp(28px, 4vw, 64px)">
+      <div>
+        <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; letter-spacing: -0.01em; margin: 0">Tertiary polishing</h2>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">After your existing biological stage, an algal step takes the effluent the rest of the way: 99% of phosphates, 90–95% of heavy metals, and biosorption of micropollutants — pesticides and pharmaceuticals — that conventional treatment lets through. The route to the new N and P release limits without a chemical dosing plant.</p>
+      </div>
+      <div>
+        <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; letter-spacing: -0.01em; margin: 0">Sidestream relief</h2>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">If your plant digests its sludge, the digestate liquor recirculates a heavy nitrogen load back to the head of the works. Treating it with algae before it re-enters takes that strain off the main line — capacity you get back without building a bigger plant.</p>
+      </div>
+      <div>
+        <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; letter-spacing: -0.01em; margin: 0">Digestate into product</h2>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Liquid digestate is too dilute to be worth spraying — hauling water to fields at 1–2% nutrients is a cost, not a product. Algae compact those nutrients into biomass you can actually sell: a biofertilizer that also works as a biostimulant, delivering phytohormones and bioremediation activity along with the N and P.</p>
+      </div>
+    </div>
+    <figure style="margin: 56px 0 0">
+      <svg viewBox="0 0 960 330" role="img" aria-label="Flow diagram of a wastewater treatment plant with biogas: the existing line stays, algae are added as tertiary polishing, sidestream treatment and digestate valorisation" style="width: 100%; height: auto; font-family: var(--font-body)">
+        <defs><marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--color-text)"></path></marker>
+        <marker id="faC" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--color-accent)"></path></marker></defs>
+        <text x="10" y="30" font-size="12" font-weight="700" fill="color-mix(in srgb, var(--color-text) 60%, transparent)" letter-spacing="1">YOUR EXISTING LINE</text>
+        <rect x="10" y="48" width="130" height="52" fill="none" stroke="var(--color-text)" stroke-width="1.5"></rect>
+        <text x="75" y="70" font-size="13" text-anchor="middle" fill="var(--color-text)">Primary</text>
+        <text x="75" y="88" font-size="13" text-anchor="middle" fill="var(--color-text)">treatment</text>
+        <rect x="200" y="48" width="150" height="52" fill="none" stroke="var(--color-text)" stroke-width="1.5"></rect>
+        <text x="275" y="70" font-size="13" text-anchor="middle" fill="var(--color-text)">Aerobic treatment</text>
+        <text x="275" y="88" font-size="13" text-anchor="middle" fill="var(--color-text)">(bacteria — stays)</text>
+        <rect x="410" y="48" width="160" height="52" fill="color-mix(in srgb, var(--color-accent) 12%, transparent)" stroke="var(--color-accent)" stroke-width="2"></rect>
+        <text x="490" y="70" font-size="13" font-weight="700" text-anchor="middle" fill="var(--color-accent-700)">+ Algal tertiary</text>
+        <text x="490" y="88" font-size="12" text-anchor="middle" fill="var(--color-accent-700)">P · heavy metals · pharma</text>
+        <rect x="630" y="48" width="130" height="52" fill="none" stroke="var(--color-text)" stroke-width="1.5"></rect>
+        <text x="695" y="78" font-size="13" text-anchor="middle" fill="var(--color-text)">Treated water</text>
+        <path d="M140 74 L 196 74" stroke="var(--color-text)" stroke-width="1.5" marker-end="url(#fa)"></path>
+        <path d="M350 74 L 406 74" stroke="var(--color-text)" stroke-width="1.5" marker-end="url(#fa)"></path>
+        <path d="M570 74 L 626 74" stroke="var(--color-text)" stroke-width="1.5" marker-end="url(#fa)"></path>
+        <path d="M275 100 L 275 180" stroke="var(--color-text)" stroke-width="1.5" marker-end="url(#fa)"></path>
+        <text x="286" y="145" font-size="12" fill="var(--color-text)">sludge</text>
+        <rect x="200" y="184" width="150" height="52" fill="none" stroke="var(--color-text)" stroke-width="1.5"></rect>
+        <text x="275" y="206" font-size="13" text-anchor="middle" fill="var(--color-text)">Anaerobic</text>
+        <text x="275" y="224" font-size="13" text-anchor="middle" fill="var(--color-text)">digestion</text>
+        <path d="M200 210 L 130 210" stroke="var(--color-text)" stroke-width="1.5" marker-end="url(#fa)"></path>
+        <rect x="10" y="184" width="116" height="52" fill="none" stroke="var(--color-text)" stroke-width="1.5"></rect>
+        <text x="68" y="206" font-size="13" text-anchor="middle" fill="var(--color-text)">Biogas →</text>
+        <text x="68" y="224" font-size="13" text-anchor="middle" fill="var(--color-text)">energy</text>
+        <path d="M350 210 L 406 210" stroke="var(--color-text)" stroke-width="1.5" marker-end="url(#fa)"></path>
+        <text x="378" y="202" font-size="12" text-anchor="middle" fill="var(--color-text)">digestate</text>
+        <rect x="410" y="184" width="160" height="52" fill="color-mix(in srgb, var(--color-accent) 12%, transparent)" stroke="var(--color-accent)" stroke-width="2"></rect>
+        <text x="490" y="206" font-size="13" font-weight="700" text-anchor="middle" fill="var(--color-accent-700)">+ Algal ponds</text>
+        <text x="490" y="224" font-size="12" text-anchor="middle" fill="var(--color-accent-700)">compact the nutrients</text>
+        <path d="M570 210 L 626 210" stroke="var(--color-accent)" stroke-width="1.5" marker-end="url(#faC)"></path>
+        <rect x="630" y="184" width="130" height="52" fill="none" stroke="var(--color-accent)" stroke-width="1.5"></rect>
+        <text x="695" y="206" font-size="13" text-anchor="middle" fill="var(--color-accent-700)">Biofertilizer /</text>
+        <text x="695" y="224" font-size="13" text-anchor="middle" fill="var(--color-accent-700)">biostimulant</text>
+        <path d="M490 184 L 490 108" fill="none" stroke="var(--color-accent)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#faC)"></path>
+        <text x="502" y="150" font-size="12" fill="var(--color-accent-700)">pond effluent, polished</text>
+        <path d="M490 236 L 490 298 L 183 298 Q 170 298 170 285 L 170 84" fill="none" stroke="var(--color-accent)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#faC)"></path>
+        <text x="330" y="316" font-size="12" fill="var(--color-accent-700)">sidestream treated before it re-enters — N strain off the main line</text>
+        <text x="790" y="74" font-size="12" fill="color-mix(in srgb, var(--color-text) 60%, transparent)">— existing</text>
+        <rect x="786" y="92" width="12" height="12" fill="color-mix(in srgb, var(--color-accent) 12%, transparent)" stroke="var(--color-accent)"></rect>
+        <text x="806" y="103" font-size="12" fill="var(--color-accent-700)">added by AlgEn</text>
+      </svg>
+      <figcaption style="font-size: 13px; letter-spacing: 0.04em; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: 10px">Where algae slot into a WWTP with a biogas line — nothing existing is removed.</figcaption>
+    </figure>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(20px, 3vw, 42px); margin-top: 56px">
+      <figure style="margin: 0">
+        <div class="peek peek-top" style="aspect-ratio: 3 / 2"><image-slot id="ww-photo-harvest" src="assets/harvesting.jpg" shape="rect" placeholder="Photo — harvesting"></image-slot><div class="peek-card"><span>Harvesting & pressing, Grosseto</span></div></div>
+        <figcaption style="font-size: 13px; letter-spacing: 0.04em; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: 10px">Harvesting and pressing the algal biomass.</figcaption>
+      </figure>
+      <figure style="margin: 0">
+        <div class="peek peek-top" style="aspect-ratio: 3 / 2"><image-slot id="ww-photo-digestate" src="assets/koto-digestate.jpg" shape="rect" placeholder="Photo — digestate treatment"></image-slot><div class="peek-card"><span>Digestate ponds, KOTO</span></div></div>
+        <figcaption style="font-size: 13px; letter-spacing: 0.04em; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: 10px">Digestate treatment at a biogas plant, Ljubljana.</figcaption>
+      </figure>
+      <figure style="margin: 0">
+        <div class="peek peek-top" style="aspect-ratio: 3 / 2"><image-slot id="ww-photo-hydro" src="assets/hydroponics.jpg" shape="rect" placeholder="Photo — biomass to agriculture"></image-slot><div class="peek-card"><span>Hydroponic trials on recovered nutrients</span></div></div>
+        <figcaption style="font-size: 13px; letter-spacing: 0.04em; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: 10px">Algal-treated digestate feeding hydroponics.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="process" style="padding: 56px 0 56px">
+    <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 14px">The process — source to product</span>
+    <div style="display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 28px clamp(12px, 2vw, 28px); align-items: start">
+      <div>
+        <span style="display: inline-block; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 56px; line-height: 1; color: var(--color-accent-700)">1</span>
+        <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: 14px">Source</span>
+        <h3 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 14px 0 0">Wastewater or digestate</h3>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent)">Sidestream, reject water or the liquid digestate phase, characterised in our lab: N, P, COD, turbidity, inhibitors.</p>
+      </div>
+      <span aria-hidden="true" style="font-family: var(--font-heading); font-size: 32px; line-height: 28px; align-self: center; color: color-mix(in srgb, var(--color-text) 55%, transparent)">→</span>
+      <div>
+        <span style="display: inline-block; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 56px; line-height: 1; color: var(--color-accent-700)">2</span>
+        <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: 14px">Treatment</span>
+        <h3 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 14px 0 0">Algal-bacterial cultivation</h3>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent)">Ponds or photobioreactors under our control system. The consortium fixes CO₂, takes up nutrients and cleans the water — monitored by the photosynthetic culture index.</p>
+      </div>
+      <span aria-hidden="true" style="font-family: var(--font-heading); font-size: 32px; line-height: 28px; align-self: center; color: color-mix(in srgb, var(--color-text) 55%, transparent)">→</span>
+      <div>
+        <span style="display: inline-block; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 56px; line-height: 1; color: var(--color-accent-700)">3</span>
+        <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: 14px">Products</span>
+        <h3 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 14px 0 0">Biomass &amp; clean water</h3>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent)">Harvested biomass goes to biogas co-digestion, biostimulants or biofertilizer; treated water is discharged or reused on-site.</p>
+      </div>
+    </div>
+  </section>
+  <section style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(24px, 5vw, 96px); align-items: center; padding: 56px 0 56px">
+    <div>
+      <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 14px">On site</span>
+      <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 32px; line-height: 42px; letter-spacing: -0.015em; margin: 0">Built beside your plant</h2>
+      <p style="font-size: 15.5px; line-height: 28px; color: color-mix(in srgb, var(--color-text) 78%, transparent); margin: 14px 0 0; max-width: 48ch; text-align: justify; hyphens: auto">Systems are sized to your stream — from 1,260-litre pilot ponds to full-scale installations — and commissioned with our own electronics, mechanical workshop and software.</p>
+    </div>
+    <figure style="margin: 0; overflow: visible">
+      <div class="peek peek-right" style="aspect-ratio: 986 / 660"><image-slot id="ww-plant" src="assets/lagada-ponds.jpg" shape="rect" placeholder="Drop a photo of the pilot ponds" role="img" aria-label="Algal treatment ponds at a biogas plant"></image-slot><div class="peek-card"><span>Two 500 m² ponds, Biogas Lagada, Greece</span></div></div>
+    </figure>
+  </section>
+  <sc-if value="{{ showCases }}" hint-placeholder-val="{{ true }}">
+  <section id="references" style="padding: 56px 0 56px">
+    <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 14px">Case studies &amp; references</span>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 42px clamp(28px, 4vw, 64px)">
+      <article>
+        <div class="peek peek-top" style="aspect-ratio: 3 / 2; margin-bottom: 28px"><image-slot id="case-abg" src="assets/plant.jpg" shape="rect" placeholder="Photo — AlgaeBioGas pilot"></image-slot><div class="peek-card"><span>AlgaeBioGas pilot at KOTO</span></div></div>
+        <h3 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0">AlgaeBioGas</h3>
+        <p style="font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 12px 0 0">Algen &amp; KOTO · Ljubljana, Slovenia</p>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Algal treatment of biogas digestate at a rendering-plant biogas facility — nutrient recycling coupled with energy recovery and added-value algal biomass, demonstrated at pilot scale.</p>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0"><strong>Results:</strong> 90–95% COD, 80–90% N and 99% P removed from the liquid digestate; smell eliminated immediately; biomass returned to the digester as co-substrate.</p>
+      </article>
+      <article>
+        <div class="peek peek-top" style="aspect-ratio: 3 / 2; margin-bottom: 28px"><image-slot id="case-namor" src="assets/namor-render.jpg" shape="rect" placeholder="Photo — NAMOR demo site"></image-slot><div class="peek-card"><span>NAMOR demo site render</span></div></div>
+        <h3 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0">NAMOR</h3>
+        <p style="font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 12px 0 0">Horizon Europe 2025–2029 · hybrid systems</p>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">A compact hybrid microalgae-membrane PBR for retrofitting decentralized water and wastewater systems — three demo sites in Greece, Finland and Slovenia.</p>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0"><strong>Status:</strong> ongoing (2025–2029) — demonstrating hybrid algal + aerobic operation across three climates, from Mediterranean to Nordic.</p>
+      </article>
+      <article>
+        <div class="peek peek-top" style="aspect-ratio: 3 / 2; margin-bottom: 28px"><image-slot id="case-saltgae" src="assets/koto-salty.jpg" shape="rect" placeholder="Photo — SaltGae demo site"></image-slot><div class="peek-card"><span>Saline digestate pond, Ljubljana</span></div></div>
+        <h3 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0">SaltGae</h3>
+        <p style="font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 12px 0 0">Horizon 2020 · saline wastewater</p>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Algal treatment of high-salinity food-industry effluents — a stream conventional biology struggles with.</p>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0"><strong>Results:</strong> halotolerant consortia treated dairy and tannery effluents at demo sites in Camporosso (IT), Ljubljana (SI) and Arava (IL); biomass valorised into feed and biobased products.</p>
+      </article>
+      <article>
+        <div class="peek peek-top" style="aspect-ratio: 3 / 2; margin-bottom: 28px"><image-slot id="case-w2r" src="assets/w2r-pond.jpg" shape="rect" placeholder="Photo — Water2REturn plant"></image-slot><div class="peek-card"><span>Biostimulant ponds, Sevilla</span></div></div>
+        <h3 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0">Water2REturn</h3>
+        <p style="font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 12px 0 0">Horizon 2020 · slaughterhouse effluent</p>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Full recovery of nutrients from slaughterhouse wastewater into agronomic products — algae as the recovery engine in a circular value chain.</p>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0"><strong>Results:</strong> nutrients from the Sevilla slaughterhouse waterline recovered into algal biomass and formulated as biostimulants for agriculture, demonstrated at full pond scale.</p>
+      </article>
+    </div>
+    <p style="font-size: 15.5px; line-height: 28px; margin: 42px 0 0; max-width: 72ch; color: color-mix(in srgb, var(--color-text) 78%, transparent)">The field is bigger than our own sites: All-gas (Aqualia, Chiclana), SABANA (Uni Almería &amp; Biorizon), Alg-AD (Swansea), MicroGate &amp; Bresso (Milano) and 30+ EU projects have demonstrated algal bioremediation across climates and wastewater types. We know this landscape — and which configuration fits your case.</p>
+  </section>
+  </sc-if>
+  <sc-if value="{{ showDownloads }}" hint-placeholder-val="{{ true }}">
+  <section style="padding: 56px 0 56px">
+    <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 14px">Downloads</span>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px 70px">
+      <p style="display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 15.5px; line-height: 28px"><a href="#">Solution datasheet — algal digestate treatment</a><span style="flex: 1; min-width: 28px; align-self: flex-end; margin-bottom: 0.34em; border-bottom: 1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent)">PDF</span></p>
+      <p style="display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 15.5px; line-height: 28px"><a href="#">Pilot study — microalgae on food-waste digestate</a><span style="flex: 1; min-width: 28px; align-self: flex-end; margin-bottom: 0.34em; border-bottom: 1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent)">PDF</span></p>
+      <p style="display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 15.5px; line-height: 28px"><a href="#">Feasibility checklist — what to send us</a><span style="flex: 1; min-width: 28px; align-self: flex-end; margin-bottom: 0.34em; border-bottom: 1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent)">PDF</span></p>
+    </div>
+  </section>
+  </sc-if>
+  <section id="contact" style="padding: 56px 0 56px">
+    <h3 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0">Send us your stream's numbers</h3>
+    <p style="font-size: 15.5px; line-height: 28px; color: color-mix(in srgb, var(--color-text) 78%, transparent); margin: 14px 0 0; max-width: 58ch">N, P, COD and daily volume are enough for a first feasibility answer — usually within two weeks.</p>
+    <div style="display: flex; gap: var(--space-3); align-items: stretch; max-width: 480px; margin-top: 28px">
+      <input class="input" type="email" placeholder="you@yourplant.eu" aria-label="Email address" style="flex: 1; min-height: 36px">
+      <button type="button" class="btn btn-primary" style="min-height: 36px">Request contact</button>
+    </div>
+  </section>
+  <footer style="padding: 56px 0 96px; font-size: 13px; line-height: 28px; color: color-mix(in srgb, var(--color-text) 70%, transparent)">AlgEn, algal technology centre, d.o.o. · Brnčičeva ulica 29, 1231 Ljubljana, Slovenia</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showCases&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Sections&quot;}, &quot;showDownloads&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Sections&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      showCases: this.props.showCases ?? true,
+      showDownloads: this.props.showDownloads ?? true,
+    };
+  }
+}
+</script>
+</body>
+</html>
