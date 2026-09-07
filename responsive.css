@@ -1,16 +1,20 @@
 /* Responsive layer for the Algen site.
-   1) Wide screens: scale the whole layout up so it is not a narrow strip on 2K/4K monitors.
+   1) Wide screens: keep the header and footer bars aligned with the centered content column.
    2) Phones/tablets: collapse the top navigation into a menu button and stack multi-column blocks. */
 
 /* ---------- 1. Large monitors ---------- */
-@media (min-width: 1800px) {
-  html { zoom: 1.25; }
+/* Keep the design at its native size; align the fixed top bar and bottom contact bar
+   with the centered 1200px content column so nothing is pinned to the screen edges. */
+nav.nav {
+  max-width: 1200px;
+  margin-inline: auto;
+  box-sizing: border-box !important;
+  padding-inline: clamp(20px, 5vw, 72px) !important;
 }
-@media (min-width: 2400px) {
-  html { zoom: 1.6; }
-}
-@media (min-width: 3200px) {
-  html { zoom: 2; }
+/* The bottom bar keeps its full-width background; only its contents are pulled in to the column */
+div[style*="position: fixed; bottom: 0"],
+div[style*="position: fixed; bottom: 0px"] {
+  padding-inline: max(clamp(20px, 5vw, 72px), calc((100vw - 1200px) / 2 + clamp(20px, 5vw, 72px))) !important;
 }
 
 /* Menu button exists in the markup on every screen size; only shown on small screens */
