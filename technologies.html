@@ -13,12 +13,26 @@
   <script src="./image-slot.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
-    :root { --font-heading: 'Manrope', sans-serif; --font-body: 'Manrope', sans-serif; --font-heading-weight: 800;
+    :root { --font-display: 'Instrument Serif', serif; --color-accent-b: #3f8f7a; --color-accent-b-600: #357a68; --color-accent-b-700: #2b6455; --font-heading: 'Manrope', sans-serif; --font-body: 'Manrope', sans-serif; --font-heading-weight: 800;
       --color-accent: oklch(0.55 0.11 155); --color-accent-100: oklch(0.93 0.04 155); --color-accent-200: oklch(0.87 0.06 155); --color-accent-300: oklch(0.78 0.08 155); --color-accent-400: oklch(0.64 0.10 155); --color-accent-500: oklch(0.55 0.11 155); --color-accent-600: oklch(0.47 0.11 155); --color-accent-700: oklch(0.40 0.10 155); --color-accent-800: oklch(0.34 0.08 155); --color-accent-900: oklch(0.28 0.07 155); }
     body { margin: 0; text-wrap: pretty; font-family: var(--font-body); }
     .btn.btn-primary { color: #fff !important; }
+    .nav .btn { padding-inline: clamp(10px, 1.4vw, 18px); font-size: inherit; }
+    .dd { position: relative; display: flex; align-items: center; align-self: stretch; }
+    .dd > a { display: inline-flex; align-items: center; gap: 6px; }
+    .dd > a::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); opacity: 0.6; }
+    .dd-menu { display: none; position: absolute; top: 100%; left: -18px; min-width: 240px; padding: 10px 0; margin: 0; list-style: none; background: var(--color-bg); box-shadow: 0 1px 0 color-mix(in srgb, var(--color-text) 14%, transparent), 0 14px 32px color-mix(in srgb, var(--color-text) 14%, transparent); white-space: nowrap; font-size: 15px; line-height: 22px; z-index: 60; }
+    .dd:hover > .dd-menu, .dd:focus-within > .dd-menu { display: block; }
+    .dd-item { position: relative; }
+    .dd-item > a { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding: 8px 18px; text-decoration: none; color: var(--color-text); }
+    .dd-item:hover > a, .dd-item:focus-within > a { color: var(--color-accent-700); background: color-mix(in srgb, var(--color-text) 5%, transparent); }
+    .dd-item.has-sub > a::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-top: 1.5px solid currentColor; transform: rotate(45deg); opacity: 0.6; flex-shrink: 0; }
+    .dd-item > .dd-menu { top: -10px; left: 100%; }
+    .dd-item:hover > .dd-menu, .dd-item:focus-within > .dd-menu { display: block; }
+    .btn.btn-alt { background: var(--color-accent-b) !important; border-color: var(--color-accent-b) !important; color: #fff !important; }
+    .btn.btn-alt:hover { background: var(--color-accent-b-600) !important; border-color: var(--color-accent-b-600) !important; color: #fff !important; box-shadow: 0 2px 10px color-mix(in srgb, var(--color-accent-b-700) 35%, transparent); }
     .btn.btn-primary:hover { color: #fff !important; background: var(--color-accent-600) !important; box-shadow: 0 2px 10px color-mix(in srgb, var(--color-accent-700) 35%, transparent); }
     .peek { position: relative; overflow: hidden; }
     .peek image-slot { display: block; height: 100%; transition: transform 0.5s ease; }
@@ -38,17 +52,39 @@
   <a href="mailto:info@algen.eu" style="text-decoration: none">info@algen.eu</a>
   <a href="#" aria-label="Preklopi na slovenščino" style="text-decoration: none; letter-spacing: 0.08em">EN · SL</a>
 </div>
-<nav class="nav" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; box-sizing: border-box; padding-inline: clamp(20px, 4vw, 48px)">
-  <a href="index.html" style="display: flex; align-items: center; text-decoration: none"><img src="assets/logo-ts.png" alt="AlgEn — algal technology centre" style="height: 34px; width: auto; display: block"></a>
-  <a href="index.html">Solutions</a>
-  <a href="technologies.html" style="color: var(--color-accent-700)">Technologies</a>
-  <a href="wastewater.html#references">References</a>
-  <a href="#research">Research</a>
-  <a href="#events">Events</a>
-  <a class="btn btn-primary" href="wastewater.html#contact" style="text-decoration: none">Request a quote</a>
+<nav class="nav" style="display: flex; align-items: center; justify-content: space-between; gap: clamp(8px, 1.4vw, 22px); white-space: nowrap; font-size: clamp(12px, 1.2vw, 16px); width: 100%; box-sizing: border-box; padding-inline: clamp(16px, 2.5vw, 48px); padding-block: 0; height: 104px">
+  <a href="index.html" style="display: flex; align-items: center; text-decoration: none; flex-shrink: 0; margin-right: auto"><img src="assets/logo-ts.png" alt="AlgEn — algal technology centre" style="height: clamp(44px, 6vw, 64px); width: auto; max-width: none; flex-shrink: 0; display: block"></a>
+  <div class="dd"><a href="solutions.html">Products and services</a>
+    <ul class="dd-menu">
+      <li class="dd-item has-sub"><a href="technologies.html">Algae cultivation systems</a><ul class="dd-menu"><li class="dd-item"><a href="technologies.html">Photobioreactors</a></li><li class="dd-item"><a href="technologies.html">Small ponds</a></li><li class="dd-item"><a href="technologies.html">Large ponds</a></li><li class="dd-item"><a href="technologies.html">Custom solutions</a></li></ul></li>
+      <li class="dd-item"><a href="technologies.html">Harvest &amp; storage</a></li>
+      <li class="dd-item has-sub"><a href="#">Testing</a><ul class="dd-menu"><li class="dd-item"><a href="#">Water</a></li><li class="dd-item"><a href="#">Media</a></li><li class="dd-item"><a href="#">Sensors</a></li></ul></li>
+      <li class="dd-item has-sub"><a href="#">Algae bank</a><ul class="dd-menu"><li class="dd-item"><a href="#">Food</a></li><li class="dd-item"><a href="#">Feed</a></li><li class="dd-item"><a href="#">Agriculture</a></li><li class="dd-item"><a href="#">Specialty</a></li></ul></li>
+      <li class="dd-item has-sub"><a href="#">Nutrients</a><ul class="dd-menu"><li class="dd-item"><a href="#">Individual components</a></li><li class="dd-item"><a href="#">Premixes</a></li><li class="dd-item"><a href="#">Media preparation</a></li></ul></li>
+      <li class="dd-item has-sub"><a href="#">Services</a><ul class="dd-menu"><li class="dd-item"><a href="#">Consulting</a></li><li class="dd-item"><a href="#">Research</a></li></ul></li>
+    </ul>
+  </div>
+  <div class="dd"><a href="index.html#industries">Industries</a>
+    <ul class="dd-menu">
+      <li class="dd-item has-sub"><a href="wastewater.html">Wastewater treatment</a><ul class="dd-menu"><li class="dd-item"><a href="wastewater.html">WWT facilities</a></li></ul></li>
+      <li class="dd-item has-sub"><a href="wastewater.html">Biogas</a><ul class="dd-menu"><li class="dd-item"><a href="wastewater.html">Biogas digestate valorisation</a></li></ul></li>
+      <li class="dd-item has-sub"><a href="solutions.html">Agriculture</a><ul class="dd-menu"><li class="dd-item"><a href="solutions.html">Biostimulants &amp; biofertilizers</a></li><li class="dd-item"><a href="solutions.html">Aquaculture / RAS</a></li></ul></li>
+      <li class="dd-item has-sub"><a href="solutions.html">Food &amp; beverage</a><ul class="dd-menu"><li class="dd-item has-sub"><a href="solutions.html">Specialty ingredients</a><ul class="dd-menu"><li class="dd-item"><a href="solutions.html">Proteins</a></li><li class="dd-item"><a href="solutions.html">Omega-3</a></li><li class="dd-item"><a href="solutions.html">Astaxanthin</a></li><li class="dd-item"><a href="solutions.html">…</a></li></ul></li><li class="dd-item"><a href="solutions.html">Side-stream valorisation</a></li></ul></li>
+      <li class="dd-item has-sub"><a href="solutions.html">Other</a><ul class="dd-menu"><li class="dd-item"><a href="#">R&amp;D and Scale-up</a></li><li class="dd-item"><a href="solutions.html">CO₂ capture from flue gases</a></li><li class="dd-item"><a href="technologies.html">Custom solutions</a></li></ul></li>
+    </ul>
+  </div>
+  <div class="dd"><a href="index.html#events">News &amp; events</a>
+    <ul class="dd-menu"><li class="dd-item"><a href="index.html#events">News</a></li><li class="dd-item"><a href="index.html#events">Event calendar</a></li><li class="dd-item"><a href="index.html#events">Media</a></li></ul>
+  </div>
+  <div class="dd"><a href="#publications">Publications</a>
+    <ul class="dd-menu"><li class="dd-item"><a href="#publications">Blog</a></li><li class="dd-item"><a href="#publications">Articles</a></li><li class="dd-item"><a href="#publications">Handbooks</a></li></ul>
+  </div>
+  <a href="#faq">FAQ</a>
+  <a class="btn btn-primary btn-alt" href="#contact" style="text-decoration: none; color: #F3F2F2; white-space: nowrap; flex-shrink: 0">Get in touch</a>
+  <a class="btn btn-primary" href="#survey" style="text-decoration: none; color: #F3F2F2; white-space: nowrap; flex-shrink: 0">Take a survey</a>
 </nav>
 </div>
-<div style="height: 72px"></div>
+<div style="height: 104px"></div>
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 72px)" data-screen-label="Technologies">
   <section style="padding: 84px 0 0">
     <h1 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: clamp(42px, 6vw, 80px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 0 -0.035em">
@@ -65,44 +101,44 @@
       <article>
         <div class="peek peek-top" style="aspect-ratio: 3 / 2; margin-bottom: 28px"><image-slot id="tech-pbr" src="assets/pbr.jpg" shape="rect" placeholder="Photo — PBR modules"></image-slot><div class="peek-card"><span>Closed PBR modules</span></div></div>
         <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 12px">Cultivation</span>
-        <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; letter-spacing: -0.01em; margin: 0">Photobioreactors</h2>
+        <h2 style="font-family: var(--font-display); font-weight: 400; font-size: 29px; line-height: 32px; letter-spacing: 0; margin: 0">Photobioreactors</h2>
         <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Closed PBR systems and components for controlled, contamination-free cultivation — sized from bench experiments to production modules, with gas dosing for CO₂ capture duty.</p>
-        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 70%, transparent)">Used in: <a href="index.html">CO₂ capture</a>, <a href="index.html">food &amp; feed</a></p>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 70%, transparent)">Used in: <a href="solutions.html">CO₂ capture</a>, <a href="solutions.html">food &amp; feed</a></p>
       </article>
       <article>
         <div class="peek peek-top" style="aspect-ratio: 3 / 2; margin-bottom: 28px"><image-slot id="tech-ponds" src="assets/grosseto-pond.jpg" shape="rect" placeholder="Photo — raceway ponds"></image-slot><div class="peek-card"><span>Raceway pond, Grosseto</span></div></div>
         <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 12px">Cultivation</span>
-        <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; letter-spacing: -0.01em; margin: 0">Open ponds &amp; raceways</h2>
+        <h2 style="font-family: var(--font-display); font-weight: 400; font-size: 29px; line-height: 32px; letter-spacing: 0; margin: 0">Open ponds &amp; raceways</h2>
         <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Robust, low-cost cultivation for treatment duty — algal-bacterial consortia on wastewater and digestate, run to our pond-management decision support tool.</p>
         <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 70%, transparent)">Used in: <a href="wastewater.html">wastewater &amp; digestate</a></p>
       </article>
       <article>
         <div class="peek peek-top" style="aspect-ratio: 3 / 2; margin-bottom: 28px"><image-slot id="tech-control" src="assets/box.jpg" shape="rect" placeholder="Photo — control cabinet / dashboard"></image-slot><div class="peek-card"><span>AlgenBox control unit</span></div></div>
         <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 12px">Control</span>
-        <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; letter-spacing: -0.01em; margin: 0">Universal PBR control system</h2>
+        <h2 style="font-family: var(--font-display); font-weight: 400; font-size: 29px; line-height: 32px; letter-spacing: 0; margin: 0">Universal PBR control system</h2>
         <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Our own electronics and software: sensing, dosing, logging and remote operation for any reactor geometry — the same stack runs our lab, our pilots and our customers' plants.</p>
         <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 70%, transparent)">Used in: every solution</p>
       </article>
       <article>
         <div class="peek peek-top" style="aspect-ratio: 3 / 2; margin-bottom: 28px"><image-slot id="tech-photoresp" src="assets/photorespirometer.jpg" shape="rect" placeholder="Photo — photorespirometer"></image-slot><div class="peek-card"><span>Photorespirometer, with Echo</span></div></div>
         <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 12px">Measurement</span>
-        <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; letter-spacing: -0.01em; margin: 0">Photorespirometry</h2>
+        <h2 style="font-family: var(--font-display); font-weight: 400; font-size: 29px; line-height: 32px; letter-spacing: 0; margin: 0">Photorespirometry</h2>
         <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Direct measurement of photosynthetic activity — the photosynthetic culture index gives early warning of culture stress, before flocculation or nitrite tell you the hard way.</p>
         <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 70%, transparent)">Used in: <a href="wastewater.html">wastewater &amp; digestate</a>, R&amp;D services</p>
       </article>
       <article>
         <div class="peek peek-top" style="aspect-ratio: 3 / 2; margin-bottom: 28px"><image-slot id="tech-strains" src="assets/lab-setup.jpg" shape="rect" placeholder="Photo — culture collection / microscopy"></image-slot><div class="peek-card"><span>Culture lab, Ljubljana</span></div></div>
         <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 12px">Biology</span>
-        <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; letter-spacing: -0.01em; margin: 0">Strain &amp; consortium selection</h2>
+        <h2 style="font-family: var(--font-display); font-weight: 400; font-size: 29px; line-height: 32px; letter-spacing: 0; margin: 0">Strain &amp; consortium selection</h2>
         <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Matching the organism to the stream: Scenedesmus consortia for digestate, spirulina for food-grade production, halotolerant strains for saline effluents — selected and kept in our culture collection.</p>
         <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 70%, transparent)">Used in: every solution</p>
       </article>
       <article>
         <div class="peek peek-top" style="aspect-ratio: 3 / 2; margin-bottom: 28px"><image-slot id="tech-harvest" src="assets/harvesting.jpg" shape="rect" placeholder="Photo — harvesting / centrifuge"></image-slot><div class="peek-card"><span>Biomass harvesting & pressing</span></div></div>
         <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 12px">Downstream</span>
-        <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; letter-spacing: -0.01em; margin: 0">Harvesting &amp; valorisation</h2>
+        <h2 style="font-family: var(--font-display); font-weight: 400; font-size: 29px; line-height: 32px; letter-spacing: 0; margin: 0">Harvesting &amp; valorisation</h2>
         <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-align: justify; hyphens: auto">Separation, concentration and processing of biomass into its product form — co-digestion feedstock, biostimulant formulations, or food and feed ingredients.</p>
-        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 70%, transparent)">Used in: <a href="index.html">biostimulants</a>, <a href="index.html">food &amp; feed</a></p>
+        <p style="font-size: 15.5px; line-height: 28px; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 70%, transparent)">Used in: <a href="solutions.html">biostimulants</a>, <a href="solutions.html">food &amp; feed</a></p>
       </article>
     </div>
   </section>
@@ -111,7 +147,7 @@
     <p style="font-size: 15.5px; line-height: 28px; color: color-mix(in srgb, var(--color-text) 78%, transparent); margin: 14px 0 0; max-width: 58ch">We develop and integrate with partners worldwide — if the technology exists, we can build it into your system; if it doesn't, that is a research project we would like to hear about.</p>
     <div style="display: flex; gap: var(--space-3); margin-top: 28px; flex-wrap: wrap">
       <a class="btn btn-primary" href="wastewater.html#contact" style="text-decoration: none">Start a conversation</a>
-      <a class="btn btn-ghost" href="index.html" style="text-decoration: none">Back to solutions</a>
+      <a class="btn btn-ghost" href="solutions.html" style="text-decoration: none">Back to solutions</a>
     </div>
   </section>
   <footer style="padding: 56px 0 96px; font-size: 13px; line-height: 28px; color: color-mix(in srgb, var(--color-text) 70%, transparent)">AlgEn, algal technology centre, d.o.o. · Brnčičeva ulica 29, 1231 Ljubljana, Slovenia</footer>
