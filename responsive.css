@@ -3,10 +3,12 @@
    2) Phones/tablets: collapse the top navigation into a menu button and stack multi-column blocks. */
 
 /* ---------- 1. Large monitors ---------- */
-/* Keep the design at its native size; align the fixed top bar and bottom contact bar
-   with the centered 1200px content column so nothing is pinned to the screen edges. */
+/* Keep the design at its native size, but let the content column grow to 1800px (was 1200px)
+   and align the fixed top bar and bottom contact bar with it, so nothing is pinned to the screen edges. */
+:root { --site-max: 1800px; }
+[data-screen-label] { max-width: var(--site-max) !important; }
 nav.nav {
-  max-width: 1200px;
+  max-width: var(--site-max);
   margin-inline: auto;
   box-sizing: border-box !important;
   padding-inline: clamp(20px, 5vw, 72px) !important;
@@ -14,7 +16,7 @@ nav.nav {
 /* The bottom bar keeps its full-width background; only its contents are pulled in to the column */
 div[style*="position: fixed; bottom: 0"],
 div[style*="position: fixed; bottom: 0px"] {
-  padding-inline: max(clamp(20px, 5vw, 72px), calc((100vw - 1200px) / 2 + clamp(20px, 5vw, 72px))) !important;
+  padding-inline: max(clamp(20px, 5vw, 72px), calc((100vw - var(--site-max)) / 2 + clamp(20px, 5vw, 72px))) !important;
 }
 
 /* Menu button exists in the markup on every screen size; only shown on small screens */
