@@ -1,0 +1,155 @@
+/* Responsive layer for the Algen site.
+   1) Wide screens: scale the whole layout up so it is not a narrow strip on 2K/4K monitors.
+   2) Phones/tablets: collapse the top navigation into a menu button and stack multi-column blocks. */
+
+/* ---------- 1. Large monitors ---------- */
+@media (min-width: 1800px) {
+  html { zoom: 1.25; }
+}
+@media (min-width: 2400px) {
+  html { zoom: 1.6; }
+}
+@media (min-width: 3200px) {
+  html { zoom: 2; }
+}
+
+/* Menu button exists in the markup on every screen size; only shown on small screens */
+.nav-toggle { display: none; }
+
+/* ---------- 2. Phones & small tablets ---------- */
+@media (max-width: 900px) {
+  /* Navigation bar: logo left, menu button right, links in a drop-down panel */
+  nav.nav {
+    height: 72px !important;
+    white-space: normal !important;
+    font-size: 16px !important;
+    flex-wrap: wrap;
+  }
+  nav.nav > a:first-child img { height: 44px !important; }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .nav-toggle span {
+    position: relative;
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .nav-toggle span::before,
+  .nav-toggle span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.2s;
+  }
+  .nav-toggle span::before { top: -7px; }
+  .nav-toggle span::after { top: 7px; }
+  nav.nav.is-open .nav-toggle span { background: transparent; }
+  nav.nav.is-open .nav-toggle span::before { transform: translateY(7px) rotate(45deg); }
+  nav.nav.is-open .nav-toggle span::after { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Everything except the logo and the toggle lives in the panel */
+  nav.nav > :not(:first-child):not(.nav-toggle) { display: none; }
+  nav.nav.is-open {
+    height: auto !important;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    align-items: stretch;
+    padding-bottom: 18px;
+  }
+  nav.nav.is-open > :not(:first-child):not(.nav-toggle) {
+    display: flex;
+    flex-basis: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  nav.nav.is-open > a:first-child,
+  nav.nav.is-open > .nav-toggle { height: 72px; align-self: flex-start; }
+  nav.nav.is-open > .nav-toggle { display: inline-flex; }
+  nav.nav.is-open > .nav-toggle { align-items: center; }
+  nav.nav.is-open > .dd,
+  nav.nav.is-open > a:not(.btn) {
+    display: block !important;
+    padding: 12px 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+    font-size: 17px;
+  }
+  nav.nav.is-open > a.btn {
+    display: inline-flex;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 12px 18px !important;
+  }
+  nav.nav.is-open > a.btn + a.btn { margin-top: 8px; }
+
+  /* Drop-down menus become plain indented lists in the panel */
+  nav.nav.is-open .dd > a::after { display: none; }
+  nav.nav.is-open .dd-menu,
+  nav.nav.is-open .dd:hover > .dd-menu,
+  nav.nav.is-open .dd:focus-within > .dd-menu {
+    display: block;
+    position: static;
+    min-width: 0;
+    padding: 4px 0 0 14px;
+    margin: 0;
+    box-shadow: none;
+    background: transparent;
+    white-space: normal;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  nav.nav.is-open .dd-item > a { padding: 6px 0; gap: 8px; }
+  nav.nav.is-open .dd-item.has-sub > a::after { display: none; }
+  /* Only one level of sub-items in the phone menu; deeper levels are reachable on the target page */
+  nav.nav.is-open .dd-item > .dd-menu { display: none !important; }
+
+  /* Spacer under the fixed header must match the shorter bar */
+  div[style*="height: 104px"] { height: 72px !important; }
+
+  /* Bottom contact bar: wrap instead of overflowing */
+  div[style*="position: fixed; bottom: 0"],
+  div[style*="position: fixed; bottom: 0px"] {
+    flex-wrap: wrap;
+    justify-content: center !important;
+    gap: 10px 18px !important;
+    font-size: 12px !important;
+  }
+
+  /* Tighter vertical rhythm */
+  section[style*="padding: 84px"] { padding-top: 56px !important; }
+}
+
+@media (max-width: 700px) {
+  /* Two-column image/text blocks and the process-flow row stack vertically */
+  [style*="minmax(0, 5fr) minmax(0, 7fr)"],
+  [style*="minmax(0, 7fr) minmax(0, 5fr)"],
+  [style*="minmax(0px, 5fr) minmax(0px, 7fr)"],
+  [style*="minmax(0px, 7fr) minmax(0px, 5fr)"],
+  [style*="grid-template-columns: 1fr auto 1fr auto 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+  [style*="grid-template-columns: 1fr auto 1fr auto 1fr"] > * { justify-self: stretch; }
+
+  /* Scrolling card rows: show one card at a time, full width */
+  .roll > * { flex-basis: 84% !important; }
+
+  /* Slightly smaller display heading on phones */
+  h1 { font-size: clamp(36px, 11vw, 56px) !important; }
+}
